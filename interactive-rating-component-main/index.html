@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Interactive rating component</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 0.6875rem; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: hsl(216, 12%, 8%)
+    }
+    form {
+      width: 300px;
+      background-color: hsl(213, 19%, 18%);
+      border-radius: 20px;
+      padding: 2em;
+    }
+    form .star {
+      width: 2.5em;
+      height: 2.5em;
+      background-color: hsl(217, 12%, 63%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .star img {
+      width: 1em;
+      height: 1em;
+    }
+    form h1 {
+      font-size: 1.5em;
+      margin: 1em 0 0 0;
+      color: hsl(0, 100%, 100%);
+    }
+    form .rating {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      justify-content: space-around;
+    }
+    form .rating > button {
+      height: 45px;
+      width: 45px;
+      border-radius: 50%;
+      font-size: 15px;
+      background-color: hsl(217, 12%, 63%);
+      border: none;
+      cursor: pointer;
+    }
+    form .rating > button:hover {
+      background-color: hsl(25, 97%, 53%);
+    }
+    form .rating > button:focus{
+      background-color: hsl(0, 100%, 100%);
+    }
+    form .submit-button {
+      width: 100%;
+      font-size: 15px;
+      height: 35px;
+      background-color: hsl(25, 97%, 53%);
+      border: none;
+      cursor: pointer;
+      border-radius: 20px;
+      margin-top: 1.5em;
+    }
+    form .submit-button:hover {
+      background-color: hsl(0, 100%, 100%);
+    }
+
+    /* 适配移动端 */
+
+    @media screen and (max-width: 375px) {
+      form {
+        width: 100%;
+        max-width: 327px;
+        margin: 1.5em;
+      }
+      form h1 {
+        font-size: 1.3em;
+      }
+      form p {
+        font-size: 0.85em;
+      }
+      form .rating > button {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+      }
+      form .submit-button {
+        height: 40px;
+        font-size: 14px;
+      }
+      .star {
+        width: 2em;
+        height: 2em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form action="">
+    <div class="star">
+      <img src="./images/icon-star.svg" alt="Star">
+    </div>
+    <h1>How did we do?</h1>
+
+    <p>Please let us know how we did with your support request. All feedback is appreciated
+    to help us improve our offering!</p>
+
+    <div class="rating">
+      <button type="button" class="button1" data-rating="1">1</button>
+      <button type="button" class="button2" data-rating="2">2</button>
+      <button type="button" class="button3" data-rating="3">3</button>
+      <button type="button" class="button4" data-rating="4">4</button>
+      <button type="button" class="button5" data-rating="5">5</button>
+    </div>
+
+    <button class="submit-button" type="submit">Submit</button>
+  </form>
+
+  <script>
+    // 获取所有评分按钮和提交按钮
+    const ratingButtons = document.querySelectorAll('.rating button');
+    const submitButton = document.querySelector('.submit-button');
+    const form = document.querySelector('form');
+    let selectedRating = null;
+
+    // 为每个评分按钮添加点击事件
+    ratingButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // 移除所有按钮的选中样式
+        ratingButtons.forEach(btn => {
+          btn.style.backgroundColor = 'hsl(217, 12%, 63%)';
+          btn.style.color = 'hsl(217, 12%, 63%)';
+        });
+        // 设置当前按钮为选中状态
+        button.style.backgroundColor = 'hsl(25, 97%, 53%)';
+        button.style.color = 'hsl(0, 0%, 100%)';
+        selectedRating = button.getAttribute('data-rating');
+      });
+    });
+
+    // 提交按钮点击事件
+    submitButton.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (selectedRating === null) {
+        alert('请先选择一个评分！');
+        return;
+      }
+      // 切换到感谢页面
+      form.innerHTML = `
+        <div style="text-align: center;">
+          <img src="./images/illustration-thank-you.svg" alt="Thank You" style="width: 100%; max-width: 180px; margin-bottom: 1.5em;">
+          <p style="background-color: hsl(25, 97%, 53%); color: hsl(0, 0%, 100%); border-radius: 20px; padding: 0.5em 1em; display: inline-block; font-size: 15px;">
+            You selected ${selectedRating} out of 5
+          </p>
+          <h1 style="font-size: 1.5em; margin: 1em 0 0.5em; color: hsl(0, 100%, 100%);">Thank you!</h1>
+          <p style="color: hsl(217, 12%, 63%); font-size: 15px; line-height: 1.6;">
+            We appreciate you taking the time to rate us. We'll use your feedback to improve our support and provide better service in the future.
+          </p>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
